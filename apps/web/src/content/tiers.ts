@@ -76,9 +76,9 @@ export const TIERS: Readonly<Record<PlanTier, TierCopy>> = {
   },
 };
 
-/** What no standard tier includes (ADR-0003 RAW-only SLA; video is the ADR-0032 add-on, unedited). */
+/** What no standard tier includes (ADR-0003 RAW-only SLA; video, reels and raw footage are ADR-0034 add-ons). */
 export const NOT_INCLUDED: readonly string[] = [
   'Editing and retouching — Clickco Edit is a separate paid service',
-  'Edited video and reels — clips come unedited; a reel edit is a separate paid service',
+  'Video, reels and raw footage — add-ons to a photo booking, priced in your quote',
   'Prints and albums',
 ];

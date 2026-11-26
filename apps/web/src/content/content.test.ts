@@ -105,19 +105,27 @@ describe('prices quoted in prose match the rate card', () => {
   });
 });
 
-describe('video copy (ADR-0032)', () => {
+describe('video copy (ADR-0034)', () => {
   const videoAnswers = [
     ...HOME_FAQS.filter((f) => /video/i.test(f.question)),
     ...CATEGORIES.flatMap((c) => c.faqs.filter((f) => /video/i.test(f.question))),
   ].map((f) => f.answer);
 
-  it('every video answer names the videographer add-on, its rate and unedited clips', () => {
+  it('every video answer gives the per-tier rates, reels and raw footage', () => {
     expect(videoAnswers.length).toBeGreaterThan(0);
     for (const answer of videoAnswers) {
       expect(answer).toContain('videographer add-on');
-      expect(answer).toContain('₹2,000 an hour');
-      expect(answer).toMatch(/unedited/i);
+      expect(answer).toContain(
+        '₹2,000 an hour on Basic, ₹3,000 on Semi-Pro, ₹5,000 on Professional and Expert',
+      );
+      expect(answer).toContain('Reels ₹3,000 each, or ₹2,000 each from 5 reels, up to 20');
+      expect(answer).toContain('raw footage is ₹1,000 a booking');
     }
+  });
+
+  it('no copy says video starts at Semi-Pro or costs a flat rate', () => {
+    expect(allCopy()).not.toMatch(/video[^.]*from the Semi-Pro tier/i);
+    expect(allCopy()).not.toMatch(/clips come unedited/i);
   });
 
   it('no copy still says video is priced in the app at launch', () => {

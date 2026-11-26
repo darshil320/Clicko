@@ -3,6 +3,7 @@
 import { type ReactNode, useCallback, useId, useRef, useState } from 'react';
 import { MEDIA_OPTIONS, type ShootMedia } from '../../content/moments';
 import type { SiteReel } from '../../content/reels';
+import { videoRatePerHour } from '../../content/video';
 import { quoteFor } from '../../lib/pricing';
 import { CATEGORY_MOOD, PhotoFrame } from '../ui/PhotoFrame';
 import { ReelVideo } from '../ui/ReelVideo';
@@ -31,9 +32,9 @@ interface HeroPickerProps {
 }
 
 /**
- * The home hero's shoot picker (ADR-0019, ADR-0023, ADR-0032): photos or photos + video, then
+ * The home hero's shoot picker (ADR-0019, ADR-0023, ADR-0034): photos or photos + video, then
  * category, city, hours and level. Photo prices come live from the rate card; video is the
- * videographer add-on, priced in the app. Without JavaScript the opening quote is shown and the
+ * videographer add-on at the chosen tier's hourly rate, priced in full in the app. Without JavaScript the opening quote is shown and the
  * controls stay disabled, so a choice never sits beside a price that does not match it.
  */
 export function HeroPicker({
@@ -138,7 +139,7 @@ export function HeroPicker({
         visible={barVisible}
         summary={`${category.label} in ${city.name}, ${shoot.hours} h, ${media.toLowerCase()}`}
         copy={copy}
-        extra={shoot.media === 'BOTH' ? '+ videographer in app' : undefined}
+        extra={shoot.media === 'BOTH' ? `+ video ${videoRatePerHour(shoot.tier)}` : undefined}
         pickerHref={`#${PICKER_ID}`}
         waitlistHref={rest.waitlistHref}
       />

@@ -1,7 +1,7 @@
 import type { BookableTier, CategoryCode } from './rate-card';
 
 /**
- * What a booking captures (ADR-0023, ADR-0032). Video is the videographer add-on beside the
+ * What a booking captures (ADR-0023, ADR-0034). Video is the videographer add-on beside the
  * photographer; video alone waits for its own ADR, so the picker does not offer it.
  */
 export type ShootMedia = 'PHOTO' | 'BOTH';
@@ -10,9 +10,6 @@ export const MEDIA_OPTIONS: readonly { readonly value: ShootMedia; readonly labe
   { value: 'PHOTO', label: 'Photos' },
   { value: 'BOTH', label: 'Photos + video' },
 ];
-
-/** Terms §4.3: video is delivered unedited and camera-original; edits are a separate paid service. */
-export const VIDEO_DELIVERY = 'Unedited camera-original clips; editing is a separate service';
 
 /** A real reason people book, mapped onto a bookable rate-card shoot so its price is exact. */
 export interface Moment {
@@ -94,6 +91,6 @@ export const MOMENTS: readonly Moment[] = [
 
 /** The "For creators" points (Terms §4.3 for video, §9.2–9.3 for usage). */
 export const CREATOR_POINTS: readonly string[] = [
-  'Photos and video in one booking, by the hour from 2 hours.',
+  'Photos and video in one booking, by the hour from 2 hours, with reels made for your feed.',
   'Personal and commercial use once paid: posts, ads and brand deals. Reselling as stock is not.',
 ];

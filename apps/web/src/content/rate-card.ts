@@ -47,11 +47,26 @@ export const CATEGORY_UPLIFT_BPS: Readonly<Record<CategoryCode, number>> = {
 export const REFERENCE_UPLIFT_BPS = CATEGORY_UPLIFT_BPS.PORTRAIT;
 
 /**
- * ADR-0032: video is the VIDEOGRAPHER add-on, a second person shooting unedited clips, charged per
- * hour booked and never multiplied by surge or lead time. Not offered below Semi-Pro.
+ * ADR-0034 (ruleset 2026.11.14, apps/api …/engine/video-ruleset.ts): video is the VIDEOGRAPHER
+ * add-on, on every tier, charged per hour booked at the booking's tier and never multiplied by
+ * surge or lead time. `rate-card.test.ts` parses the engine file and fails if these drift.
  */
-export const VIDEOGRAPHER_PER_HOUR_PAISE = 200_000n;
-export const VIDEOGRAPHER_MIN_TIER: BookableTier = 'SEMI_PRO';
+export const VIDEOGRAPHER_PER_HOUR_PAISE: Readonly<Record<BookableTier, bigint>> = {
+  BASIC: 200_000n,
+  SEMI_PRO: 300_000n,
+  PROFESSIONAL: 500_000n,
+  EXPERT: 500_000n,
+};
+/** The lowest hourly video rate, for "from" copy. */
+export const VIDEOGRAPHER_FROM_PAISE = VIDEOGRAPHER_PER_HOUR_PAISE.BASIC;
+
+/** REELS: one price per reel; from `REELS_BULK_FROM` reels, every reel takes the bulk price. */
+export const REEL_PAISE = 300_000n;
+export const REEL_BULK_PAISE = 200_000n;
+export const REELS_BULK_FROM = 5;
+export const MAX_REELS = 20;
+/** RAW_FOOTAGE: once per booking, not per hour. Reels and raw footage need the videographer. */
+export const RAW_FOOTAGE_PAISE = 100_000n;
 
 export const MIN_HOURS = 2;
 /** Signature is quote-only with a 4-hour minimum (v0.2 §10, ADR-0005 OD-04). */

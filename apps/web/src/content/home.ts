@@ -1,5 +1,6 @@
 import type { BookableTier } from './rate-card';
 import type { Faq } from './types';
+import { VIDEO_FAQ_ANSWER } from './video';
 
 export interface Step {
   readonly title: string;
@@ -121,10 +122,7 @@ export const HOME_FAQS: readonly Faq[] = [
   },
   {
     question: 'Do you shoot video?',
-    answer:
-      'Yes. Book the videographer add-on: a second person shooting video beside your photographer, ' +
-      '₹2,000 an hour from the Semi-Pro tier up, priced in the app before you pay. Clips arrive ' +
-      'unedited and camera-original by secure link; editing is a separate paid service.',
+    answer: VIDEO_FAQ_ANSWER,
   },
   {
     question: 'My city is not listed. Can I still book?',

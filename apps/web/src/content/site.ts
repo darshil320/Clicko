@@ -11,7 +11,7 @@ export const SITE = {
     'Book a photographer or videographer in Surat, Mumbai or Vadodara for proposals, trips, ' +
     'content days and more. Photo shoots from ₹3,500 + GST for 2 hours; photos within 48 hours.',
   /** Bump when page copy changes materially; feeds sitemap <lastmod>. */
-  contentUpdated: '2026-10-26',
+  contentUpdated: '2026-11-26',
 } as const;
 
 /**

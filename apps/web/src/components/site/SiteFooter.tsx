@@ -1,6 +1,7 @@
 import { CATEGORIES } from '../../content/categories';
 import { LAUNCH_CITIES } from '../../content/cities';
 import { CONTACT, LEGAL_LINKS, SITE } from '../../content/site';
+import { VIDEO_FROM } from '../../content/video';
 import { LEGAL } from '../../legal/config';
 import { sellerDisclosure } from '../../legal/disclosure';
 import { paths } from '../../lib/routes';
@@ -73,9 +74,8 @@ export function SiteFooter() {
             {seller.contact} {seller.grievance}
           </p>
           <p>
-            Prices are exclusive of 18% GST (SAC 998383), shown with GST before you pay. Video is a
-            videographer add-on from ₹2,000/hr, delivered as unedited clips and priced in the app
-            before you pay; editing is a separate service.
+            Prices are exclusive of 18% GST (SAC 998383), shown with GST before you pay. Video is{' '}
+            {VIDEO_FROM}, priced by tier; reels and raw footage are extra.
           </p>
           <p>
             Photos and reels on this site are licensed samples from Unsplash and Pexels, not Clickco

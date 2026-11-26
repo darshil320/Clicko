@@ -1,6 +1,7 @@
 import { MEDIA_OPTIONS, MOMENTS } from '../../content/moments';
 import { REELS } from '../../content/reels';
 import { TIERS } from '../../content/tiers';
+import { VIDEO_FROM } from '../../content/video';
 import { quoteFor } from '../../lib/pricing';
 import { ReelVideo } from '../ui/ReelVideo';
 import { Section } from '../ui/Section';
@@ -17,7 +18,7 @@ export function Moments() {
     <Section
       id="moments"
       title={['Made for moments', 'like this.']}
-      lead="Not just weddings. Pick the moment, we send the pro. Photo prices from Surat and Vadodara; video is a videographer add-on from ₹2,000/hr, priced in the app. Reels shown are licensed samples."
+      lead={`Not just weddings. Pick the moment, we send the pro. Photo prices from Surat and Vadodara; video is ${VIDEO_FROM}, priced in the app. Reels shown are licensed samples.`}
     >
       <ul className="moments">
         {MOMENTS.map((moment) => {

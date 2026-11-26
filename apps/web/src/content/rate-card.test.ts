@@ -8,8 +8,12 @@ import {
   CATEGORY_UPLIFT_BPS,
   type CategoryCode,
   LEAD_TIME_BANDS,
+  MAX_REELS,
   RATE_PER_HOUR_PAISE,
-  VIDEOGRAPHER_MIN_TIER,
+  RAW_FOOTAGE_PAISE,
+  REEL_BULK_PAISE,
+  REEL_PAISE,
+  REELS_BULK_FROM,
   VIDEOGRAPHER_PER_HOUR_PAISE,
 } from './rate-card';
 
@@ -83,22 +87,46 @@ describe('rate card mirrors docs/clickco-05-pricing-engine.md §5', () => {
   });
 });
 
-const ADR_0032 = readFileSync(
+/** The engine's own video card (ADR-0034): the single source for the engine tests and the seed. */
+const VIDEO_RULESET = readFileSync(
   fileURLToPath(
-    new URL('../../../../docs/DECISIONS/0032-video-pricing-videographer-addon.md', import.meta.url),
+    new URL('../../../api/src/modules/pricing/engine/video-ruleset.ts', import.meta.url),
   ),
   'utf8',
 );
 
-describe('videographer add-on mirrors ADR-0032 D1', () => {
-  const row = ADR_0032.match(/^\| VIDEOGRAPHER \| ([^|/]+)\/hr \| ✅ \| ([A-Z_]+) \|/m);
+/** `row('REELS', null, REELS_BULK_FROM, rupees(2000), …)` → 200000n, by code and min quantity. */
+function enginePrice(code: string, minQuantity: string): bigint {
+  const m = VIDEO_RULESET.match(
+    new RegExp(`row\\('${code}', null, ${minQuantity}, rupees\\((\\d+)\\)`),
+  );
+  return rupeesToPaise(Number.parseInt(m?.[1] ?? '-1', 10));
+}
 
-  it('charges the ADR hourly rate', () => {
-    expect(row).not.toBeNull();
-    expect(VIDEOGRAPHER_PER_HOUR_PAISE).toBe(rupeesToPaise(rupees(row?.[1] ?? '-1')));
+/** `export const MAX_REELS = 20;` → 20 */
+function engineConst(name: string): number {
+  const m = VIDEO_RULESET.match(new RegExp(`export const ${name} = (\\d+);`));
+  return Number.parseInt(m?.[1] ?? '-1', 10);
+}
+
+describe('video prices mirror the engine (ADR-0034, ruleset 2026.11.14)', () => {
+  it('charges the engine hourly videographer rate on every bookable tier', () => {
+    const rows = [...VIDEO_RULESET.matchAll(/\['([A-Z_]+)', (\d+)\]/g)];
+    const engine = new Map(rows.map((m) => [m[1], rupeesToPaise(Number.parseInt(m[2] ?? '', 10))]));
+    expect([...engine.keys()]).toEqual(BOOKABLE_TIERS);
+    for (const tier of BOOKABLE_TIERS) {
+      expect(VIDEOGRAPHER_PER_HOUR_PAISE[tier]).toBe(engine.get(tier));
+    }
   });
 
-  it('starts at the ADR minimum tier', () => {
-    expect(VIDEOGRAPHER_MIN_TIER).toBe(row?.[2]);
+  it('prices reels with the engine quantity break and cap', () => {
+    expect(REEL_PAISE).toBe(enginePrice('REELS', '1'));
+    expect(REELS_BULK_FROM).toBe(engineConst('REELS_BULK_FROM'));
+    expect(REEL_BULK_PAISE).toBe(enginePrice('REELS', 'REELS_BULK_FROM'));
+    expect(MAX_REELS).toBe(engineConst('MAX_REELS'));
+  });
+
+  it('prices raw footage once per booking, as the engine does', () => {
+    expect(RAW_FOOTAGE_PAISE).toBe(enginePrice('RAW_FOOTAGE', '1'));
   });
 });
