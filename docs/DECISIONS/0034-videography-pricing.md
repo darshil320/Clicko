@@ -108,3 +108,9 @@ once per line, integer paise, as for SECOND_SHOOTER.
   ADR-0032). The ₹2,000/hr "from" price is still true. Update the copy once the deliverables are
   settled.
 - The admin calculator previews every add-on at quantity 1, so it shows the single-reel price.
+
+## Owner answers, 26 Nov 2026
+- **Raw footage stays a paid extra** (Rs 1,000 per booking). T&C §4.3 ("every videographer delivers
+  unedited clips") must be reworded to match: unedited clips are the paid raw-footage option.
+- **Reels are delivered 3-4 days after the shoot.** T&C §4.4 needs that deadline, and the delivery
+  SLA for reel bookings needs a matching clock. Not built yet.
