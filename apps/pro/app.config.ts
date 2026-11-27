@@ -30,6 +30,7 @@ const appConfig = (config: ConfigContext['config']): ExpoConfig => ({
   ...config,
   name: 'Clickco Pro',
   slug: 'clickco-pro',
+  extra: { eas: { projectId: 'd4c12004-8236-477d-b3d9-2b20391a0e14' } },
   scheme: 'clickcopro',
   version: '0.1.0',
   orientation: 'portrait',
